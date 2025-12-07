@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synaapz v2.2 | IT Team Management</title>
+    <!-- Include Font Awesome for professional icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Chart.js for Dashboard -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- CRITICAL FIX: Use url_for to link CSS correctly via Flask -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+    <!-- Main Container for the entire application layout -->
+    <div id="app-container">
+
+    <script src="{{ url_for('static', filename='markdown_utils.js') }}"></script>
+    <!-- SheetJS for Excel import/export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+        <!-- 1. Left Navigation Sidebar -->
+        <aside id="sidebar">
+            <div id="logo-section">
+                <!-- App Title in Sidebar Header -->
+                <i class="fa-solid fa-brain"></i>
+            </div>
+            <!-- Toggle button for sidebar -->
+            <button id="sidebar-toggle" onclick="toggleSidebar()" style="width: 100%; padding: 8px; background-color: #2c3e50; color: white; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; margin-bottom: 10px;">
+                <i class="fa-solid fa-angles-left" id="toggle-icon"></i>
+                <span id="toggle-text">Minimize</span>
+            </button>
+            <nav id="nav-links">
+                <!-- Navigation Items -->
+                <a href="#" class="nav-item active" id="nav-home">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Search</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-data">
+                    <i class="fa-solid fa-database"></i>
+                    <span>Data</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-tasks">
+                    <i class="fa-solid fa-square-check"></i>
+                    <span>Tasks</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-projects">
+                    <i class="fa-solid fa-diagram-project"></i>
+                    <span>Projects</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-wiki">
+                    <i class="fa-solid fa-book"></i>
+                    <span>Wiki</span>
+                </a>
+                <!-- Separator line -->
+                <div style="height: 1px; background-color: #34495e; margin: 10px 15px;"></div>
+                <!-- FAQ Pages directly visible -->
+                <a href="#" class="nav-item" id="nav-faq-quicklinks">
+                    <i class="fa-solid fa-link"></i>
+                    <span>Quick Links</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-faq-quickinfo">
+                    <i class="fa-solid fa-info-circle"></i>
+                    <span>Quick Info</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-faq-logs">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span>Logs</span>
+                </a>
+                <!-- Separator line -->
+                <div style="height: 1px; background-color: #34495e; margin: 10px 15px;"></div>
+                <a href="#" class="nav-item" id="nav-dashboard">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-archive">
+                    <i class="fa-solid fa-box-archive"></i>
+                    <span>Archive</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-trash">
+                    <i class="fa-solid fa-trash"></i>
+                    <span>Trash</span>
+                </a>
+            </nav>
+            <!-- Toggle text button -->
+            <button onclick="toggleNavText()" style="width: 100%; padding: 12px; background-color: #6c757d; color: white; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 5px;">
+                <i class="fa-solid fa-eye-slash" id="nav-text-icon"></i>
+                <span id="nav-toggle-text">Hide Text</span>
+            </button>
+            <!-- Bottom fixed item: Settings -->
+            <a href="#" class="nav-item nav-settings" id="nav-settings">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+                
+            </a>
+        </aside>
+
+        <!-- Container for Header and Main Content -->
+        <div id="content-area">
+            
+            <!-- 2. Top Header Bar -->
+            <header id="top-bar">
+                <div id="app-title">
+                    <i class="fa-solid fa-brain"></i>
+                    <h1>Synaapz</h1>
+                </div>
+                <!-- This is where future buttons/user profile will go -->
+                <div id="top-bar-actions" style="display: flex; gap: 10px;">
+                    <button onclick="openImportTasksModal()" style="padding: 8px 15px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9em;">
+                        <i class="fa-solid fa-file-import"></i> Import Tasks
+                    </button>
+                    <button onclick="exportTasksToExcel()" style="padding: 8px 15px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9em;">
+                        <i class="fa-solid fa-file-excel"></i> Export Tasks
+                    </button>
+                </div>
+            </header>
+
+            <!-- 3. Main Content Area -->
+            <main id="main-content">
+                <!-- Content for the selected page will load here -->
+                <h2>Welcome to Synaapz!</h2>
+                <p>This is the initial Home Page content. The layout is ready for dynamic loading.</p>
+                <div style="height: 1000px; padding: 20px; background-color: #f7f9fb; border-radius: 8px;">
+                    <p>Scroll down to test the fixed top bar and sidebar.</p>
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+    <!-- Global Notification Container -->
+    <div id="notification-container" style="position: fixed; bottom: 20px; right: 20px; z-index: 10000; display: flex; flex-direction: column; gap: 10px; max-width: 400px;"></div>
+
+    <!-- CRITICAL FIX: Use url_for to link JS correctly via Flask -->
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
